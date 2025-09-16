@@ -1,82 +1,45 @@
-import pyautogui
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import pandas as pd
 from time import sleep
-import pandas as pd  
 
-pyautogui.alert('Favor não mexer no teclado e mouse' 
-' até que acabe a automação.')
-  
-# Entrar no navegador (Edge)
-pyautogui.press('win')
-sleep(1) 
-pyautogui.write('Edge')
-sleep(1)
-pyautogui.press('enter')
-sleep(3)
-pyautogui.hotkey('win', 'up')
-sleep(2)
-pyautogui.write('https://dlp.hashtagtreinamentos.com/python/intensivao/login')
-pyautogui.press('enter')
-sleep(4)
+# Lê a base de dados
+tabela = pd.read_csv('produtos.csv')
 
-# Entrar no login
-pyautogui.click(x=566, y=507, duration=1)
-sleep(1)
-pyautogui.write('clevercleverpassos@gmail.com')
-sleep(1)
-pyautogui.press('tab')  
-sleep(1)
-pyautogui.write('123456')
-sleep(1)
-pyautogui.press('tab')
-sleep(1)
-pyautogui.press('enter')
-sleep(1)
-pyautogui.click(x=1471, y=381)
+# Inicia o navegador
+driver = webdriver.Edge()  # ou webdriver.Chrome() se preferir
+driver.get('https://dlp.hashtagtreinamentos.com/python/intensivao/login')
+driver.maximize_window()
 sleep(1)
 
-# Importar produtos da base de dados 
-tabela = pd.read_csv('produtos.csv')    
-
-# Cadastrar cada produto em seu campo correspondente
+# Login
+driver.find_element(By.ID, 'email').send_keys('meuemail@gmail.com')
+sleep(0.5)
+driver.find_element(By.ID, 'password').send_keys('123456')
+sleep(0.5)
+driver.find_element(By.ID, 'pgtpy-botao').click()
+sleep(1)
 
 for linha in tabela.index:
-   
-    pyautogui.click(x=600, y=308)
-    codigo = tabela.loc[linha,'codigo']
-    pyautogui.write(str(codigo))
-    pyautogui.press('tab')
-    sleep(1)
-
-    pyautogui.write(str(tabela.loc[linha, 'marca']))
-    pyautogui.press('tab')
-    sleep(1)
-  
-    pyautogui.write(str(tabela.loc[linha, 'tipo']))
-    pyautogui.press('tab')
-    sleep(1) 
-
-    pyautogui.write(str(tabela.loc[linha, 'categoria']))
-    pyautogui.press('tab')                 
-    sleep(1)
-
-    pyautogui.write(str(tabela.loc[linha, 'preco_unitario']))
-    pyautogui.press('tab')
-    sleep(1)
-
-    pyautogui.write(str(tabela.loc[linha, 'custo']))
-    pyautogui.press('tab')
-    sleep(1)
-
+    # Exemplo de preenchimento dos campos (ajuste os seletores conforme o site)
+    driver.find_element(By.ID, 'codigo').send_keys(str(tabela.loc[linha, 'codigo']))
+    sleep(0.5)
+    driver.find_element(By.ID, 'marca').send_keys(str(tabela.loc[linha, 'marca']))
+    sleep(0.5)
+    driver.find_element(By.ID, 'tipo').send_keys(str(tabela.loc[linha, 'tipo']))
+    sleep(0.5)
+    driver.find_element(By.ID, 'categoria').send_keys(str(tabela.loc[linha, 'categoria']))
+    sleep(0.5)
+    driver.find_element(By.ID, 'preco_unitario').send_keys(str(tabela.loc[linha, 'preco_unitario']))
+    sleep(0.5)
+    driver.find_element(By.ID, 'custo').send_keys(str(tabela.loc[linha, 'custo']))
+    sleep(0.5)
     obs = str(tabela.loc[linha, 'obs'])
     if obs != 'nan':
-        pyautogui.write(obs)
-    sleep(1)
-    pyautogui.press('tab')
-    pyautogui.press('enter')
-    sleep(1)
-    pyautogui.scroll(1000)
+        driver.find_element(By.ID, 'obs').send_keys(obs)
+        sleep(0.5)
+    # Envia o formulário (ajuste o seletor do botão conforme necessário)
+    driver.find_element(By.ID, 'pgtpy-botao').click()
     sleep(1)
 
-pyautogui.alert('Já pode voltar ao trabalho!!!')
-# Fazer isso para todos produtos até finalizar
-# Fazer isso para todos produtos até finalizar
+driver.quit()
