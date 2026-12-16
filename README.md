@@ -1,94 +1,56 @@
-# Automação Empresa
+# ⚙️ Automação de Cadastro de Produtos
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-267B35?style=for-the-badge&logo=selenium&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
+## 📋 Sobre o projeto
 
-> Projeto para automação de cadastro de produtos em sistema web utilizando Python e Selenium.
+Script em Python que lê uma base de produtos em CSV e usa o Selenium para preencher um formulário de cadastro em um sistema web.
 
+## ✨ Funcionalidades
 
-# Estrutura
+- Lê os dados de `produtos.csv` com pandas.
+- Abre o sistema em um navegador e preenche os campos do formulário para cada produto.
+- Preenche o campo de observações quando o registro contém um valor.
 
-- `app.py`: Script principal que lê a base de dados `produtos.csv` e preenche os campos do site via Selenium.
+## 🗂️ Estrutura do projeto
 
-- `produtos.csv`: Base de dados dos produtos, com as colunas: `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo`, `obs`.- `produtos.csv`: Base de dados dos produtos.
+| Arquivo | Finalidade |
+| --- | --- |
+| `app.py` | Lê a base, abre o navegador e executa o cadastro. |
+| `produtos.csv` | Base com as colunas `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs`. A coluna `obs` pode ter valores vazios. |
 
-# Como executar
+## 📦 Requisitos
 
-1. Instale as dependências
+- Python 3.7 ou superior.
+- Microsoft Edge, usado no script. Para usar Chrome, ajuste a inicialização do navegador.
+- WebDriver compatível com o navegador, caso a instalação do Selenium exija configuração manual.
 
-   ```pwsh1. Instale as dependências:
+## 🚀 Como executar
 
-   pip install selenium pandas   
+1. Coloque `produtos.csv` no mesmo diretório de `app.py`.
+2. Instale as dependências.
 
-   ```   pip install pandas
+   ```bash
+   python -m pip install selenium pandas
+   ```
 
-2. Baixe o WebDriver do navegador Edge ou Chrome e coloque o executável no PATH.   ```
+3. Revise a URL, os dados de login de exemplo e os seletores do formulário no script.
+4. Execute o cadastro.
 
-3. Execute o script principal
+   ```bash
+   python app.py
+   ```
 
-   ```pwsh   ```
+## Como adaptar
 
-   python app.py   python app.py
+A URL presente no script aponta para um ambiente didático. Para outro formulário, ajuste os seletores `By.ID` ou `By.NAME` e confira os nomes das colunas do CSV.
 
-   ```   ```
+## 👨‍💻 Desenvolvedor
 
-# Exemplo de código
+**Cleverson dos Passos**
 
-```python## Como adaptar para Selenium
-
-from selenium import webdriver. Instale o Selenium:
-
-from selenium.webdriver.common.by import By  
-
-import pandas as pd   pip install selenium pandas
-
-from time import sleep   
-
-2. Baixe o WebDriver do navegador desejado (Edge ou Chrome).
-
-tabela = pd.read_csv('produtos.csv')3. Adapte o script para usar seletores do Selenium conforme os campos do site.
-
-driver = webdriver.Edge()
-
-driver.get('https://dlp.hashtagtreinamentos.com/python/intensivao/login')Requisitos
-
-driver.maximize_window()- Python 3.7+
-
-sleep(1)- Windows
-
-# Login- Navegador Edge ou Chrome
-
-
-for linha in tabela.index: Observações
-
-    driver.find_element(By.ID, 'pgtpy-botao').click()- Para automação com Selenium, ajuste os seletores conforme o site.
-
-    # ...demais campos...- O arquivo `produtos.csv` deve estar no mesmo diretório do script.
-
-    sleep(1)
-
-driver.quit() 
-
-## Requisitos---
-
-- Python 3.7+Dúvidas ou sugestões? Contribua!
-
-- Windows
-- Navegador Edge ou Chrome
-- WebDriver compatível
-
-## Observações
-- Ajuste os seletores (`By.ID`, `By.NAME`) conforme o site.
-- O arquivo `produtos.csv` deve estar no mesmo diretório do script.
-- O campo `obs` é opcional.
-
-## Autor
-Cleverson10C
-
----
-Dúvidas ou sugestões? Contribua!
-
-    
-
-
-
-
+[![GitHub](https://img.shields.io/badge/GitHub-Cleverson10C-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cleverson10C)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-www.cleversondev.com.br-0F766E?style=for-the-badge)](https://www.cleversondev.com.br/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Cleverson%20dos%20Passos-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/cleverson-dos-passos/)
