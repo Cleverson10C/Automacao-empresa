@@ -25,10 +25,13 @@ O pandas lê o CSV e o Selenium interage com o navegador. Ao trocar de sistema, 
 
 ## 🗂️ Estrutura do projeto
 
-| Arquivo | Finalidade |
-| --- | --- |
-| `app.py` | Lê a base, abre o navegador e executa o cadastro. |
-| `produtos.csv` | Base com as colunas `codigo`, `marca`, `tipo`, `categoria`, `preco_unitario`, `custo` e `obs`. A coluna `obs` pode ter valores vazios. |
+```text
+Automacao-empresa/
+├── app.py        # Lê a base de produtos e preenche o formulário web com Selenium
+├── produtos.csv  # Base de entrada com código, marca, tipo, categoria, preço unitário, custo e observações
+├── posicoes.py   # Script auxiliar para identificar posições na tela
+└── README.md     # Documentação do projeto
+```
 
 ## 📦 Requisitos
 
