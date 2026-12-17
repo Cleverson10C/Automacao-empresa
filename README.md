@@ -6,7 +6,16 @@
 
 ## 📋 Sobre o projeto
 
-Script em Python que lê uma base de produtos em CSV e usa o Selenium para preencher um formulário de cadastro em um sistema web.
+A **Automação de Cadastro de Produtos** demonstra como preencher repetidamente um formulário web a partir de uma base de produtos. O projeto usa um ambiente didático de cadastro.
+
+### Como funciona na prática
+
+1. Prepare o CSV com código, marca, tipo, categoria, preço unitário, custo e observações.
+2. O script abre o navegador, passa pela tela de login do ambiente de exemplo e envia o formulário uma vez por produto. O campo de observações só recebe valor quando está preenchido na base.
+
+### Como o projeto é construído
+
+O pandas lê o CSV e o Selenium interage com o navegador. Ao trocar de sistema, revise a URL e os seletores dos campos.
 
 ## ✨ Funcionalidades
 
